@@ -4,7 +4,8 @@
   "description": "Intentionally vulnerable app for practicing Access Control and IDOR (local use only)",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "start:lan": "node -e \"process.env.HOST='0.0.0.0';require('./server.js')\""
   },
   "engines": {
     "node": ">=18"

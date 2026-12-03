@@ -8,7 +8,8 @@ const crypto = require('crypto');
 const path = require('path');
 
 const PORT = process.env.PORT || 3000;
-const HOST = '127.0.0.1';
+// По умолчанию только localhost. Чтобы открыть доступ из локальной сети (например, с Kali в VirtualBox): npm run start:lan
+const HOST = process.env.HOST || '127.0.0.1';
 
 const app = express();
 app.disable('x-powered-by');
@@ -514,6 +515,7 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, HOST, () => {
-  console.log(`VulnShop запущен: http://localhost:${PORT}`);
+  console.log(`VulnShop запущен: http://${HOST === '0.0.0.0' ? '<IP-этого-ПК>' : HOST}:${PORT}`);
+  if (HOST !== '127.0.0.1' && HOST !== 'localhost') console.log('ВНИМАНИЕ: порт открыт для локальной сети — используйте только в доверенной сети.');
   console.log('ВНИМАНИЕ: приложение намеренно уязвимо. Только для локального обучения!');
 });
