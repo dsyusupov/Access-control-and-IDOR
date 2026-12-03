@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VulnShop — Админ-панель</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">🛒 VulnShop</div>
+    <nav class="nav">
+      <a href="/">← В магазин</a>
+      <div class="sep">Администрирование</div>
+      <a class="active" href="/admin/panel">🛡️ Обзор</a>
+    </nav>
+  </aside>
+  <main class="content">
+    <h1>Админ-панель</h1>
+    <p class="sub">Управление магазином</p>
+    <div class="stats" id="stats"></div>
+    <div class="card">
+      <h2>Пользователи</h2>
+      <table id="users"><thead><tr><th>ID</th><th>Логин</th><th>Email</th><th>Роль</th><th>Баланс</th></tr></thead><tbody></tbody></table>
+    </div>
+  </main>
+</div>
+<script>
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+(async () => {
+  // Запросы идут со страницы /admin/panel, поэтому Referer содержит "/admin"
+  const s = await (await fetch('/api/admin/stats')).json();
+  const cards = [['Пользователей', s.users], ['Заказов', s.orders], ['Выручка', '$' + Number(s.revenue || 0).toLocaleString('en-US')], ['Возвратов в ожидании', s.pendingRefunds]];
+  document.getElementById('stats').innerHTML = cards.map((c) => '<div class="stat"><div class="l">' + c[0] + '</div><div class="v">' + esc(c[1] === undefined ? '—' : c[1]) + '</div></div>').join('');
+  const u = await (await fetch('/api/admin/users')).json();
+  const list = Array.isArray(u) ? u : u.data || [];
+  document.querySelector('#users tbody').innerHTML = list.map((x) =>
+    '<tr><td>' + x.id + '</td><td>' + esc(x.username) + '</td><td>' + esc(x.email) + '</td><td><span class="badge ' + (x.role === 'admin' ? 'admin' : '') + '">' + esc(x.role) + '</span></td><td>$' + x.balance + '</td></tr>').join('');
+})();
+</script>
+</body>
+</html>

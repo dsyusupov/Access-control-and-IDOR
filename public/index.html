@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VulnShop</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/theme.js"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- Панель лаборатории: не часть приложения, нужна только для тренировки -->
+<button id="labBtn" onclick="toggleLab()">🧪 Lab <span id="labCnt">0/24</span></button>
+<aside id="lab">
+  <div class="hd"><b>Лаборатория</b><button class="btn sm sec" onclick="toggleLab()">Закрыть</button></div>
+  <div class="tb">
+    <button id="tb-ch" class="on" onclick="labTab('ch')">Задания</button>
+    <button id="tb-last" onclick="labTab('last')">Последний запрос</button>
+    <button id="tb-info" onclick="labTab('info')">Аккаунты</button>
+  </div>
+  <div class="bd" id="labBody"></div>
+</aside>
+<div id="toasts"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
