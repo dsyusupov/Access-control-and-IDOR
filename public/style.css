@@ -121,3 +121,7 @@ pre.doc { background: var(--code-bg); border: 1px solid var(--line); border-radi
 /* Переключатель темы */
 #themeBtn { position: fixed; right: 150px; bottom: 18px; z-index: 50; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 18px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); line-height: 1; }
 #themeBtn:hover { background: var(--bg); }
+
+/* Переключатель языка */
+#langBtn { position: fixed; right: 200px; bottom: 18px; z-index: 50; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.2); line-height: 1; }
+#langBtn:hover { background: var(--bg); }

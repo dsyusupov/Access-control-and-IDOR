@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VulnShop — Админ-панель</title>
+<title data-i18n="VulnShop — Админ-панель">VulnShop — Админ-панель</title>
 <link rel="stylesheet" href="/style.css">
+<script src="/i18n.js"></script>
 <script src="/theme.js"></script>
 </head>
 <body>
@@ -12,18 +13,18 @@
   <aside class="sidebar">
     <div class="brand">🛒 VulnShop</div>
     <nav class="nav">
-      <a href="/">← В магазин</a>
-      <div class="sep">Администрирование</div>
-      <a class="active" href="/admin/panel">🛡️ Обзор</a>
+      <a href="/" data-i18n="← В магазин">← В магазин</a>
+      <div class="sep" data-i18n="Администрирование">Администрирование</div>
+      <a class="active" href="/admin/panel">🛡️ <span data-i18n="Обзор">Обзор</span></a>
     </nav>
   </aside>
   <main class="content">
-    <h1>Админ-панель</h1>
-    <p class="sub">Управление магазином</p>
+    <h1 data-i18n="Админ-панель">Админ-панель</h1>
+    <p class="sub" data-i18n="Управление магазином">Управление магазином</p>
     <div class="stats" id="stats"></div>
     <div class="card">
-      <h2>Пользователи</h2>
-      <table id="users"><thead><tr><th>ID</th><th>Логин</th><th>Email</th><th>Роль</th><th>Баланс</th></tr></thead><tbody></tbody></table>
+      <h2 data-i18n="Пользователи">Пользователи</h2>
+      <table id="users"><thead><tr><th>ID</th><th data-i18n="Логин">Логин</th><th>Email</th><th data-i18n="Роль">Роль</th><th data-i18n="Баланс">Баланс</th></tr></thead><tbody></tbody></table>
     </div>
   </main>
 </div>
@@ -32,8 +33,9 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 (async () => {
   // Запросы идут со страницы /admin/panel, поэтому Referer содержит "/admin"
   const s = await (await fetch('/api/admin/stats')).json();
+  window.onLangChange = () => location.reload();
   const cards = [['Пользователей', s.users], ['Заказов', s.orders], ['Выручка', '$' + Number(s.revenue || 0).toLocaleString('en-US')], ['Возвратов в ожидании', s.pendingRefunds]];
-  document.getElementById('stats').innerHTML = cards.map((c) => '<div class="stat"><div class="l">' + c[0] + '</div><div class="v">' + esc(c[1] === undefined ? '—' : c[1]) + '</div></div>').join('');
+  document.getElementById('stats').innerHTML = cards.map((c) => '<div class="stat"><div class="l">' + t(c[0]) + '</div><div class="v">' + esc(c[1] === undefined ? '—' : c[1]) + '</div></div>').join('');
   const u = await (await fetch('/api/admin/users')).json();
   const list = Array.isArray(u) ? u : u.data || [];
   document.querySelector('#users tbody').innerHTML = list.map((x) =>

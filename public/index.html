@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VulnShop</title>
 <link rel="stylesheet" href="/style.css">
+<script src="/i18n.js"></script>
 <script src="/theme.js"></script>
 </head>
 <body>
@@ -13,11 +14,11 @@
 <!-- Панель лаборатории: не часть приложения, нужна только для тренировки -->
 <button id="labBtn" onclick="toggleLab()">🧪 Lab <span id="labCnt">0/24</span></button>
 <aside id="lab">
-  <div class="hd"><b>Лаборатория</b><button class="btn sm sec" onclick="toggleLab()">Закрыть</button></div>
+  <div class="hd"><b data-i18n="Лаборатория">Лаборатория</b><button class="btn sm sec" data-i18n="Закрыть" onclick="toggleLab()">Закрыть</button></div>
   <div class="tb">
-    <button id="tb-ch" class="on" onclick="labTab('ch')">Задания</button>
-    <button id="tb-last" onclick="labTab('last')">Последний запрос</button>
-    <button id="tb-info" onclick="labTab('info')">Аккаунты</button>
+    <button id="tb-ch" class="on" data-i18n="Задания" onclick="labTab('ch')">Задания</button>
+    <button id="tb-last" data-i18n="Последний запрос" onclick="labTab('last')">Последний запрос</button>
+    <button id="tb-info" data-i18n="Аккаунты" onclick="labTab('info')">Аккаунты</button>
   </div>
   <div class="bd" id="labBody"></div>
 </aside>

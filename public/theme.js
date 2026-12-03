@@ -11,10 +11,12 @@
     var b = document.getElementById('themeBtn');
     if (b) {
       b.textContent = t === 'dark' ? '☀️' : '🌙';
-      b.title = t === 'dark' ? 'Включить дневной режим' : 'Включить ночной режим';
+      var tr = window.t || function (x) { return x; };
+      b.title = t === 'dark' ? tr('Включить дневной режим') : tr('Включить ночной режим');
     }
   }
   apply(initial());
+  window.applyTheme = function () { apply(document.documentElement.getAttribute('data-theme')); };
   window.toggleTheme = function () {
     var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem(KEY, t); } catch (e) { /* ignore */ }
